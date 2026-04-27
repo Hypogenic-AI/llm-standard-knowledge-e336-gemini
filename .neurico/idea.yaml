@@ -1,0 +1,29 @@
+idea:
+  title: How much volume is standard knowledge in LLMs?
+  domain: artificial_intelligence
+  hypothesis: 'The amount of LLM parameters dedicated to encoding standard categorical
+    and conditional knowledge (such as "Peanuts are legumes" or "Georgia is both a
+    US state and a country") is a very small component of the total model volume;
+    estimating this proportion will clarify how much of LLM capacity is used for such
+    knowledge.
+
+    '
+  background:
+    description: 'There is uncertainty about whether the neuronal basis in LLMs is
+      privileged, but it seems likely that many neurons or directions are used to
+      encode complicated categorical and conditional information. Examples include
+      facts like "Peanuts are legumes" and "Georgia is both a US state and a country."
+      The hypothesis is that this occupies a small part of the model''s parameters,
+      but it is unclear if anyone has tried to estimate this yet. This research proposes
+      to do so.
+
+      '
+  metadata:
+    author: Ari Holtzman
+    source: IdeaHub
+    source_url: https://hypogenic.ai/ideahub/idea/zpyheALLqDAI6srwbuaL
+    idea_id: how_much_volume_is_standard_kn_20260427_024354_f29b0347
+    created_at: '2026-04-27T02:43:54.704183'
+    status: submitted
+    github_repo_name: llm-standard-knowledge-e336-gemini
+    github_repo_url: https://github.com/Hypogenic-AI/llm-standard-knowledge-e336-gemini
