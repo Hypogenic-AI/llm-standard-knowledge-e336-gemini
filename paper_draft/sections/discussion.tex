@@ -1,0 +1,12 @@
+\section{Discussion}
+\label{sec:discussion}
+
+Our results firmly support the hypothesis that standard categorical and conditional knowledge occupies a relatively small fraction of an LLM's total parameter volume. Even for a moderately sized 8B parameter model, 10 million distinct facts consume less than 7\% of its theoretical capacity. For larger frontier models, this footprint effectively vanishes to less than 1\%.
+
+{\bf What are the remaining parameters doing?} The significant discrepancy between the parameter volume required for factual storage and the actual size of successful models suggests that the vast majority of parameters are dedicated to non-factual modeling. These parameters likely encode complex heuristics, multi-step reasoning pathways, linguistic structure, in-context learning mechanisms, and procedural skills. This aligns with the observation that increasing model size primarily improves reasoning performance rather than just factual recall~\cite{allenzhu2024physics}.
+
+\para{Limitations}
+Several factors suggest that our 537M parameter estimate is a {\bf generous upper bound}. First, our assumption of maximal token entropy (16.6 bits/token) ignores the high redundancy of natural language. The actual Shannon entropy of standard assertions is likely much lower, which would further reduce the estimated parameter footprint. Second, our extrapolation assumes an encoding efficiency of 2 bits per parameter, which is a theoretical limit for optimal training. In practice, models may experience lower efficiency due to sub-optimal data distribution or redundant encodings.
+
+\para{Broader Implications}
+Our findings have important implications for model architecture and efficiency. If standard knowledge is such a small component of the model, then techniques like Retrieval-Augmented Generation (RAG) or specialized knowledge-editing (e.g., ROME) are operating on a very small, localized portion of the model's capacity. This suggests that the quest for ``knowledgeable'' models might be better served by improving extraction efficiency or integrating external knowledge stores, rather than simply scaling the total parameter count. Furthermore, it highlights the need for better metrics to evaluate the ``reasoning density'' of model parameters, as raw parameter count is a poor proxy for factual storage requirements.

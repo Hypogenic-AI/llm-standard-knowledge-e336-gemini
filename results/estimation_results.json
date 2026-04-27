@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-04-27T03:00:00.444169",
+  "data_stats": {
+    "sample_facts": 1000,
+    "avg_tokens_per_fact": 6.47,
+    "bits_per_token": 16.613631215072477,
+    "avg_bits_per_fact": 107.49019396151893
+  },
+  "volume_estimation": {
+    "total_facts_estimate": 10000000,
+    "total_bits_estimate": 1074901939.6151893,
+    "estimated_params": 537450969.8075947,
+    "baseline_model_params": 8000000000,
+    "proportion_of_baseline": 0.06718137122594933
+  },
+  "probing_results": {
+    "accuracy": 0.51
+  }
+}

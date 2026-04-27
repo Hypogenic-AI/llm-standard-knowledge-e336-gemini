@@ -1,0 +1,24 @@
+\section{Methodology}
+\label{sec:method}
+
+We adopt an information-theoretic approach grounded in empirical data to estimate the parameter volume dedicated to standard categorical knowledge. Our methodology consists of four key phases: data profiling, information content estimation, parameter extrapolation, and empirical verification.
+
+\subsection{Data Profiling and Dataset Selection}
+To represent standard categorical and conditional knowledge, we leverage the \conceptnet dataset~\cite{speer2017conceptnet}. Specifically, we sample 1,000 English assertions that capture common-sense relations between entities (e.g., ``Peanuts are legumes''). This dataset serves as our representative sample for quantifying the information density of standard facts.
+
+\subsection{Information Content Estimation}
+We quantify the information content of each fact in terms of bits. We use the OpenAI \texttt{cl100k\_base} tokenizer to determine the number of tokens $T$ required to represent each assertion. Given a vocabulary size $V \approx 100,277$, the theoretical maximum entropy per token is calculated as:
+\begin{equation}
+    H_{\max} = \log_2(V) \approx 16.61 \text{ bits/token}
+\end{equation}
+The total information content for a fact $f$ is then estimated as $I(f) = T_f \times H_{\max}$. While natural language exhibits significant redundancy, using $H_{\max}$ provides a generous upper bound on the information content, ensuring our parameter volume estimates are conservative.
+
+\subsection{Parameter Volume Extrapolation}
+Following the capacity scaling laws established by \citet{allenzhu2024physics}, we assume an optimal encoding capacity of $C = 2$ bits per parameter. For a knowledge base $\gK$ containing $N$ facts, the total estimated parameter volume $P_{\gK}$ is:
+\begin{equation}
+    P_{\gK} = \frac{\sum_{f \in \gK} I(f)}{C} = \frac{N \cdot \bar{I}}{2}
+\end{equation}
+where $\bar{I}$ is the average information content per fact. We extrapolate this calculation to a large-scale standard knowledge base containing 10,000,000 facts, representing the approximate scale of prominent encyclopedic and common-sense graphs.
+
+\subsection{Empirical Probing}
+To verify that this knowledge is actually stored within an LLM, we perform zero-shot factual probing using \gptfourmini. The task is structured as a target object prediction: given a subject and a relation from the \conceptnet assertion, the model must predict the correct object. We evaluate the probing accuracy on a random subset of 100 samples using loose string matching. This step confirms that the knowledge quantified in our information-theoretic model is indeed accessible to modern LLMs.

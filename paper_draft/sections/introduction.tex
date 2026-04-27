@@ -1,0 +1,22 @@
+\section{Introduction}
+\label{sec:intro}
+
+Modern Large Language Models (LLMs) demonstrate an impressive ability to recall and synthesize factual information, leading to their widespread adoption as universal knowledge bases~\cite{petroni2019language}. However, as models scale to hundreds of billions of parameters, a fundamental question remains: {\bf how much of this capacity is actually dedicated to storing standard factual knowledge?} Understanding the distribution of model parameters between factual memorization and complex reasoning is crucial for designing next-generation architectures and improving model efficiency.
+
+The importance of this quantification lies in its implications for model scaling and specialization. If standard knowledge (e.g., ``Peanuts are legumes'') occupies only a small fraction of a model's volume, then the drive for larger parameter counts must be justified by the need for better reasoning, linguistic nuance, or in-context learning capabilities. Conversely, if factual storage is a primary consumer of parameters, then knowledge-retrieval specialized architectures might offer significant efficiency gains.
+
+Despite recent theoretical progress in establishing knowledge capacity scaling laws~\cite{allenzhu2024physics}, there remains a significant gap in empirical estimations of the parameter volume actively dedicated to real-world, standard categorical knowledge in existing models. Prior work has often focused on synthetic datasets or total memorization capacity, rather than quantifying the specific footprint of a standard common-sense knowledge base within a model's total architecture.
+
+In this work, we propose an empirical approach to estimate this volume by profiling the information content of standard categorical facts. We leverage the \conceptnet dataset~\cite{speer2017conceptnet} as a representative sample of common-sense knowledge. Our method involves calculating the information-theoretic bit size of such knowledge and applying established capacity bounds of 2 bits per parameter~\cite{allenzhu2024physics} to estimate the required parameter volume. We complement this estimation with zero-shot probing using \gptfourmini to verify that the knowledge is indeed encoded within modern LLMs.
+
+Our results indicate that a large-scale knowledge base of 10 million facts requires only \estparams parameters. For a standard \targetmodel parameter model, this represents a mere \proportion of its total capacity. This finding strongly suggests that the bulk of parameters in modern LLMs are not dedicated to factual lookup tables but are instead modeling more complex cognitive functions.
+
+Our main contributions are as follows:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item We provide an empirical estimation of the parameter volume required for standard categorical knowledge, showing it occupies less than 7\% of a standard 8B model.
+    \item We quantify the information content of standard facts using a token-based entropy approach, establishing a generous upper bound of 107.5 bits per fact.
+    \item We verify the latent presence of this knowledge through zero-shot probing, achieving a 51.0\% retrieval accuracy on common-sense assertions.
+    \item We analyze the implications of these findings for model architecture, suggesting that the vast majority of parameters are dedicated to non-factual modeling.
+\end{itemize}
+
+Organization of the paper is as follows. In \secref{sec:related}, we discuss the landscape of knowledge capacity in LLMs. \Secref{sec:method} details our empirical methodology, while \secref{sec:results} presents our core findings. Finally, we conclude with a discussion of implications and limitations in \secref{sec:discussion}.

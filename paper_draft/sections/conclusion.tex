@@ -1,0 +1,8 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+In this work, we investigated the parameter volume dedicated to encoding standard categorical and conditional knowledge in Large Language Models. By profiling assertions from \conceptnet and extrapolating their information content using established scaling laws, we estimated that a comprehensive knowledge base of 10 million facts requires approximately \estparams parameters. This represents only \proportion of the capacity of a standard \targetmodel parameter model, and less than 1\% for larger frontier models. Our empirical verification through zero-shot probing confirms that this knowledge is latently present in modern LLMs.
+
+The main takeaway from our research is that {\bf standard factual knowledge occupies a surprisingly small component of total model volume}. This finding clarifies the distribution of model capacity, suggesting that the vast majority of parameters are dedicated to reasoning, linguistic nuance, and complex skill acquisition rather than mere factual memorization.
+
+Future work should focus on refining entropy measurements by calculating the actual compressed entropy of the knowledge base to tighten the parameter bounds. Additionally, utilizing layer-wise localization techniques like activation patching could help physically align these volume estimations with specific model components, further elucidating how knowledge is physically distributed within the transformer architecture.

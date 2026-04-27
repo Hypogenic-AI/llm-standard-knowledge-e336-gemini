@@ -1,0 +1,14 @@
+\section{Related Work}
+\label{sec:related}
+
+\para{Knowledge Capacity Scaling Laws}
+Recent theoretical investigations have sought to quantify the fundamental limits of knowledge storage in neural networks. \citet{allenzhu2024physics} established that transformer-based LLMs can store approximately 2 bits of factual knowledge per parameter. Their work utilized synthetic datasets of (name, attribute, value) tuples to demonstrate that a 7B model can store up to 14B bits of information. Our work builds on this theoretical foundation by applying these capacity bounds to empirical data from real-world common-sense knowledge bases, shifting the focus from theoretical maximums to practical estimations of existing model footprints.
+
+\para{Fact Memorization and Scaling}
+The relationship between model size and factual recall has been a subject of intense study. \citet{lu2024scaling} found a linear relationship between model size and the capacity for fact memorization using Wikidata triples. However, their estimates were more pessimistic than those of \citet{allenzhu2024physics}, suggesting that the efficiency of knowledge storage is highly dependent on training intensity and data redundancy. Unlike these works which focus on the scaling of memorization capacity during training, we evaluate the volume of parameters required for a fixed, standard knowledge base within already trained models.
+
+\para{Latent Knowledge Estimation}
+Probing models to understand their internal knowledge state is a critical area of research. \citet{wu2024towards} introduced the \zplke for more reliable extraction of latent knowledge without extensive prompt engineering. Similarly, \citet{petroni2019language} pioneered the use of cloze-style prompts to evaluate LLMs as knowledge bases. We utilize a zero-shot probing approach consistent with these methodologies to verify that the standard knowledge we quantify is indeed present in the model's latent space.
+
+\para{Knowledge Localization and Editing}
+Beyond quantifying total capacity, researchers have investigated the physical localization of knowledge within models. \citet{meng2022locating} (ROME) identified that factual associations are often localized in specific MLP layers, particularly in the middle layers of the transformer. While ROME focuses on identifying and editing specific facts, our work focuses on the aggregate volume required for a comprehensive knowledge base, providing a macroscopic view of parameter allocation that complements these microscopic localization studies.
